@@ -32,6 +32,18 @@ parse_ints :: proc(input: string) -> []int {
     return result[:]
 }
 
+parse_grid :: proc(input: string) -> [][]byte {
+    lines := strings.split_lines(input)
+    defer delete(lines)
+
+    grid := make([][]byte, len(lines))
+    for line, i in lines {
+        grid[i] = transmute([]byte)line
+    }
+
+    return grid
+}
+
 @(test)
 parse_ints_test :: proc(t: ^testing.T) {
     example := """    
